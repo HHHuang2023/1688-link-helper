@@ -1,0 +1,6 @@
+*.har
+*.zip
+work/
+node_modules/
+.env
+.env.*

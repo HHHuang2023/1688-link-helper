@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "1688 新品链接助手",
+  "version": "2.1.1",
+  "description": "提取当前1688页面已加载的商品链接，去重并复制。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "提取新品链接"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.1688.com/page/newofferlist.htm*"
+      ],
+      "js": [
+        "recorder.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "host_permissions": [
+    "https://*.alicdn.com/*"
+  ]
+}
