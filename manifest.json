@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "1688 新品链接助手",
-  "version": "2.3.0",
+  "version": "2.4.1",
   "description": "提取当前1688页面已加载的商品链接，去重并复制。",
   "permissions": [
     "activeTab",
