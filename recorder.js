@@ -12,13 +12,13 @@ function collect(){
 const seen=new WeakSet();let budget=100000;
 function find(o,d=0){if(!o||typeof o!=='object'||d>8||budget--<=0||seen.has(o)||o instanceof Node||o===window)return;seen.add(o);try{
 // Only the calendar-based new-product component owns this state shape.
-if(o.gmtCreate&&(o.id||o.offerId))rows(o);
+
 if(Array.isArray(o.offerList)&&Array.isArray(o.calendarItem)&&('currentTab' in o))rows(o.offerList);
 for(const k of Object.keys(o)){if(['return','child','sibling','alternate','_owner','stateNode'].includes(k))continue;const v=o[k];if(v&&typeof v==='object')find(v,d+1)}
 }catch{}}
 for(const el of document.querySelectorAll('*'))for(const k of Object.keys(el)){if(k.startsWith('__reactProps$'))find(el[k]);else if(k.startsWith('__reactFiber$')||k.startsWith('__reactInternalInstance')||k.startsWith('__rax')){let f=el[k];for(let n=0;f&&n<30;n++,f=f.return){find(f);find(f._instance?.state);find(f._currentElement?.props);find(f.memoizedState);find(f.memoizedProps);if(f.stateNode&&!(f.stateNode instanceof Node))find(f.stateNode.state)}}}
 // Read each product link's own image as a fallback.
-for(const a of document.querySelectorAll('a[href]')){const m=a.href.match(/(?:detail|m)\.1688\.com\/offer\/(\d+)\.html/);if(!m)continue;const img=a.querySelector('img');if(!img)continue;const src=img.currentSrc||img.getAttribute('data-src')||img.src;if(!src||src.startsWith('data:'))continue;ids.add(m[1]);items.set(m[1],{...items.get(m[1]),id:m[1],image:src});}
+for(const a of (document.getElementById('commodityZoneContainer')?.querySelectorAll('a[href]')||[])){const m=a.href.match(/(?:detail|m)\.1688\.com\/offer\/(\d+)\.html/);if(!m)continue;const img=a.querySelector('img');if(!img)continue;const src=img.currentSrc||img.getAttribute('data-src')||img.src;if(!src||src.startsWith('data:'))continue;ids.add(m[1]);items.set(m[1],{...items.get(m[1]),id:m[1],image:src});}
 // Match rendered product images to date headings inside the product calendar only.
 const zone=document.getElementById('commodityZoneContainer');
 if(zone){const years=new Map();for(const m of document.body.innerText.matchAll(/(\d{2,4})年\s*(\d{1,2})月上新/g)){const month=Number(m[2]),year=Number(m[1])+(m[1].length===2?2000:0);if(!years.has(month))years.set(month,new Set());years.get(month).add(year)}
